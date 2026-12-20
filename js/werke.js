@@ -18,6 +18,12 @@ window.WERKE = [
     masse: '', format: 'gross', status: 'anfrage', bild: 'assets/img/lajos-boros-atelier.jpg',
     alt: 'Lajos Boros vor einem Gemälde in Grün, Violett und Braun auf der Staffelei',
     offen: 'Das Bild auf der Staffelei als eigenes Werkfoto ergänzen; Angaben fehlen.'
+  },
+  {
+    id: 'w-aquarell-1993', titel: 'Ohne Titel', jahr: 1993, technik: 'aquarell', traeger: 'Aquarell auf Papier',
+    masse: '', format: 'klein', status: 'anfrage', bild: 'assets/img/werk-aquarell-1993.jpg',
+    alt: 'Abstraktes Aquarell: dunkle, waagerechte und senkrechte Pinselbalken um eine runde Form auf orange-gelbem Grund',
+    offen: 'Titel und Maße fehlen. Jahr 1993 nur aus der Signatur gelesen, bitte prüfen. Foto hinter Glas mit Spiegelung, besser neu fotografieren.'
   }
 ];
 

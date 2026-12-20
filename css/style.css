@@ -163,6 +163,8 @@ p { margin: 0 0 1.1em; }
 .bild-rahmen { background: var(--hellgrau); padding: clamp(1.2rem, 4vw, 3rem); }
 .bildunterschrift { font-size: .85rem; color: var(--grau); margin-top: .8rem; }
 .zitat { font: italic 1.45rem/1.55 var(--serif); color: var(--tief); border-left: 1px solid var(--tief); padding-left: 1.5rem; margin: 2rem 0; }
+.zitat p { margin: 0 0 .8rem; }
+.zitat footer { font: normal .85rem/1.4 var(--sans); letter-spacing: .08em; color: var(--grau); }
 
 .kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linie); border: 1px solid var(--linie); }
 .kachel { background: #fff; padding: 2rem 1.8rem; text-decoration: none; color: inherit; transition: background .2s; }
@@ -204,6 +206,13 @@ textarea { min-height: 170px; resize: vertical; }
 .zeitstrahl p { margin: 0; }
 @media (max-width: 600px) { .zeitstrahl li { grid-template-columns: 1fr; gap: .1rem; } }
 .bio-bild { margin: 2rem 0 1rem; }
+.bio-bild img { margin-inline: auto; max-height: 560px; width: auto; }
+.bio-kopf { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; margin-top: 3rem; }
+.bio-kopf .bio-bild { margin: 0; }
+.bio-kopf .zitat { margin: 0; }
+.bild-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.5rem 0 1rem; }
+.bild-paar .bio-bild { margin: 0; }
+@media (max-width: 700px) { .bio-kopf, .bild-paar { grid-template-columns: 1fr; } }
 .sprungmarken { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-size: .9rem; margin-top: 1.5rem; }
 
 /* Galerie */
