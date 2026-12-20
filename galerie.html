@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie – Lajos Boros</title>
+<meta name="description" content="Werke von Lajos Boros: Ölgemälde und Aquarelle, filterbar nach Technik, Jahrzehnt, Format und Verfügbarkeit.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo/lb-pinsel-dunkel.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-seite="galerie">
+<div id="kopf"></div>
+
+<main>
+  <div class="container">
+    <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Start</a></li><li aria-current="page">Galerie</li></ol></nav>
+  </div>
+
+  <header class="seitenkopf">
+    <div class="container">
+      <p class="ueberzeile">Galerie</p>
+      <h1>Werke</h1>
+      <p class="einleitung">Das Werk umfasst rund 500 großformatige Ölgemälde sowie etwa 200 kleinformatige Ölbilder und Aquarelle. Etwa 100 Werke sind bereits digitalisiert, weitere folgen laufend.</p>
+      <p class="entwurf">Im Entwurf sind nur zwei echte Bilder enthalten, der Rest sind Platzhalter, damit Filter und Raster sichtbar sind.</p>
+    </div>
+  </header>
+
+  <div class="container" style="padding-bottom:5rem">
+    <form class="filterleiste" role="search" onsubmit="return false">
+      <div class="suche"><label for="f-suche">Suche</label><input id="f-suche" type="search" placeholder="Titel, Jahr, Technik …"></div>
+      <div><label for="f-technik">Technik</label>
+        <select id="f-technik"><option value="">Alle</option><option value="oel">Öl</option><option value="aquarell">Aquarell</option></select></div>
+      <div><label for="f-jahrzehnt">Jahrzehnt</label>
+        <select id="f-jahrzehnt"><option value="">Alle</option></select></div>
+      <div><label for="f-format">Format</label>
+        <select id="f-format"><option value="">Alle</option><option value="gross">Großformat</option><option value="klein">Kleinformat</option></select></div>
+      <div><label for="f-status">Status</label>
+        <select id="f-status"><option value="">Alle</option><option value="verfuegbar">Verfügbar</option><option value="anfrage">Auf Anfrage</option><option value="verkauft">Verkauft</option></select></div>
+      <button class="knopf" type="button" id="f-zuruecksetzen">Zurücksetzen</button>
+    </form>
+
+    <p class="trefferzahl" id="trefferzahl" aria-live="polite"></p>
+    <div class="raster" id="raster"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-titel">
+    <div class="lb-buehne">
+      <div class="lb-steuer"><button class="lb-schliessen" type="button" aria-label="Schließen">✕</button></div>
+      <button class="lb-pfeil zurueck" type="button" aria-label="Vorheriges Werk">‹</button>
+      <img alt="">
+      <button class="lb-pfeil vor" type="button" aria-label="Nächstes Werk">›</button>
+    </div>
+    <aside class="lb-info"></aside>
+  </div>
+</main>
+
+<div id="fuss"></div>
+<script src="js/layout.js"></script>
+<script src="js/werke.js"></script>
+<script src="js/galerie.js"></script>
+</body>
+</html>

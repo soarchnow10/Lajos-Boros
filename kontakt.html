@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verkauf &amp; Kontakt – Lajos Boros</title>
+<meta name="description" content="Werke von Lajos Boros erwerben: Kontakt zu Lilla Boros-Gmelin für Verfügbarkeit, Preise und Verkaufsbedingungen.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo/lb-pinsel-dunkel.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-seite="kontakt">
+<div id="kopf"></div>
+
+<main>
+  <div class="container">
+    <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Start</a></li><li aria-current="page">Verkauf &amp; Kontakt</li></ol></nav>
+  </div>
+
+  <header class="seitenkopf">
+    <div class="container">
+      <p class="ueberzeile">Verkauf &amp; Kontakt</p>
+      <h1>Ein Werk erwerben</h1>
+      <p class="einleitung">Interessiert an einem Werk von Lajos Boros? Kontaktieren Sie Lilla Boros-Gmelin für Informationen zu Verfügbarkeit, Preisen und Verkaufsbedingungen. Sie können das untenstehende Formular nutzen oder sie direkt über die angegebenen Kontaktdaten erreichen.</p>
+    </div>
+  </header>
+
+  <section class="abschnitt" style="padding-top:3.5rem">
+    <div class="container zwei-spalten" style="align-items:start">
+      <div>
+        <h2>Nachricht senden</h2>
+        <form id="kontaktformular" novalidate>
+          <div class="feld-zeile">
+            <div class="feld"><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="name" required></div>
+            <div class="feld"><label for="k-mail">E-Mail *</label><input id="k-mail" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="feld"><label for="k-betreff">Betreff *</label><input id="k-betreff" name="betreff" required></div>
+          <div class="feld"><label for="k-nachricht">Nachricht *</label><textarea id="k-nachricht" name="nachricht" required></textarea></div>
+          <div class="feld">
+            <label style="display:flex;gap:.6rem;align-items:flex-start;color:#333">
+              <input type="checkbox" id="k-dsgvo" required style="width:auto;margin-top:.35rem">
+              <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
+            </label>
+          </div>
+          <button class="knopf voll" type="submit">Nachricht senden</button>
+          <p class="formular-meldung" id="k-meldung" aria-live="polite"></p>
+          <p class="formular-hinweis">* Pflichtfelder. Sie erhalten eine automatische Eingangsbestätigung per E-Mail.</p>
+          <p class="entwurf">Im Entwurf wird nichts verschickt. Versand an info@mediation-boros.de, Eingangsbestätigung und Spam-Schutz (reCAPTCHA) werden in WordPress eingerichtet.</p>
+        </form>
+      </div>
+
+      <aside class="kontaktkarte">
+        <p class="ueberzeile">Ansprechpartnerin</p>
+        <h2 style="margin-bottom:.6rem">Lilla Boros-Gmelin</h2>
+        <address>
+          Ploenniesstraße 22<br>
+          64289 Darmstadt<br>
+          Telefon/Fax: <a href="tel:+496151783830">+49 (0)6151 783830</a><br>
+          Mobil: <a href="tel:+491778665102">0177 8665102</a><br>
+          E-Mail: <a href="mailto:info@mediation-boros.de">info@mediation-boros.de</a>
+        </address>
+        <p class="preis-hinweis">Preise auf Anfrage</p>
+        <hr style="border:0;border-top:1px solid #ddd;margin:1.8rem 0">
+        <h3>Jubiläum 2028</h3>
+        <p style="font-size:.95rem;color:#6b6b6b;margin:0">Museen, Galerien und Förderer, die das 100-jährige Jubiläum mitgestalten möchten, sind herzlich eingeladen, Kontakt aufzunehmen.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="fuss"></div>
+<script src="js/layout.js"></script>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var betreff = document.getElementById('k-betreff');
+  if (p.get('werk')) betreff.value = 'Anfrage zum Werk: ' + p.get('werk');
+  else if (p.get('betreff')) betreff.value = p.get('betreff');
+
+  var form = document.getElementById('kontaktformular');
+  var meldung = document.getElementById('k-meldung');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fehlend = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (el) {
+      var leer = el.type === 'checkbox' ? !el.checked : !el.value.trim() || !el.checkValidity();
+      el.setAttribute('aria-invalid', leer);
+      return leer;
+    });
+    if (fehlend.length) {
+      meldung.textContent = 'Bitte alle Pflichtfelder ausfüllen und eine gültige E-Mail-Adresse angeben.';
+      fehlend[0].focus();
+      return;
+    }
+    meldung.textContent = 'Entwurf: Die Nachricht wurde nicht verschickt. Der Versand wird in WordPress eingerichtet.';
+  });
+  form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); meldung.textContent = ''; });
+})();
+</script>
+</body>
+</html>

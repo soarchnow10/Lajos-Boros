@@ -1,0 +1,10 @@
+# Zugangsdaten und private Unterlagen nie ins Repository
+*zugang*
+*passwort*
+*login*
+Webseitendaten*
+Rechnungen/
+.env
+Thumbs.db
+desktop.ini
+.DS_Store
