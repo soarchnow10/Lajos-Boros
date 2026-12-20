@@ -39,7 +39,7 @@
   var kopf = document.getElementById('kopf');
   if (kopf) {
     kopf.outerHTML =
-      '<div class="entwurf-band">Entwurf – nicht öffentlich. Gelb markierte Stellen sind offen.</div>' +
+      '<div class="entwurf-band">Entwurf – noch in Arbeit. Gelb markierte Stellen sind offen.</div>' +
       '<header class="kopf"><div class="container">' +
       '<a class="marke" href="index.html"><img src="assets/logo/lb-pinsel-dunkel.png" alt="Signet Lajos Boros">' +
       '<span>Lajos Boros<small>1928 – 2011</small></span></a>' +
