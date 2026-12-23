@@ -39,20 +39,21 @@
   var kopf = document.getElementById('kopf');
   if (kopf) {
     kopf.outerHTML =
-      '<div class="entwurf-band">Entwurf – noch in Arbeit. Gelb markierte Stellen sind offen.</div>' +
       '<header class="kopf"><div class="container">' +
-      '<a class="marke" href="index.html"><img src="assets/logo/lb-pinsel-dunkel.png" alt="Signet Lajos Boros">' +
+      '<a class="marke" href="index.html">' +
+      '<img class="signet-dunkel" src="assets/logo/lb-pinsel-dunkel.png" alt="Signet Lajos Boros">' +
+      '<img class="signet-hell" src="assets/logo/lb-pinsel-hell.png" alt="" aria-hidden="true">' +
       '<span>Lajos Boros<small>1928 – 2011</small></span></a>' +
-      '<button class="menue-knopf" aria-expanded="false" aria-controls="navigation">Menü</button>' +
+      '<button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation">' +
+      '<span></span><span></span><span></span></button>' +
       '<nav class="navigation" id="navigation" aria-label="Hauptmenü"><ul class="menue">' +
-      haupt.map(link).join('') +
-      '<li class="mehr"><button aria-expanded="false">Mehr ▾</button><ul class="untermenue">' +
-      mehr.map(link).join('') + '</ul></li></ul></nav>' +
+      haupt.concat(mehr).map(link).join('') + '</ul>' +
       '<div class="sprachen" role="group" aria-label="Sprache">' +
       sprachen.map(function (s) {
         return '<button type="button" lang="' + s[0] + '" title="' + s[2] + '" aria-pressed="' + (s[0] === 'de') + '" data-lang="' + s[0] + '">' + s[1] + '</button>';
       }).join('') +
-      '</div></div></header>';
+      '</div></nav></div></header>' +
+      '<div class="entwurf-band">Entwurf – noch in Arbeit. Gelb markierte Stellen sind offen.</div>';
   }
 
   var fuss = document.getElementById('fuss');
@@ -72,23 +73,29 @@
       '</div></footer><div class="toast" role="status" aria-live="polite"></div>';
   }
 
-  // Mobiles Menü
+  // Burger-Menü
   var k = document.querySelector('.kopf');
   var mk = document.querySelector('.menue-knopf');
-  if (mk) mk.addEventListener('click', function () {
-    var offen = k.classList.toggle('offen');
+  function setzeMenue(offen) {
+    k.classList.toggle('offen', offen);
     mk.setAttribute('aria-expanded', offen);
-    mk.textContent = offen ? 'Schließen' : 'Menü';
-  });
-  var mehrKnopf = document.querySelector('.mehr > button');
-  if (mehrKnopf) {
-    mehrKnopf.addEventListener('click', function () {
-      var li = mehrKnopf.parentNode;
-      mehrKnopf.setAttribute('aria-expanded', li.classList.toggle('offen'));
-    });
+    mk.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+  }
+  if (mk) {
+    mk.addEventListener('click', function () { setzeMenue(!k.classList.contains('offen')); });
     document.addEventListener('click', function (e) {
-      if (!e.target.closest('.mehr')) { mehrKnopf.parentNode.classList.remove('offen'); mehrKnopf.setAttribute('aria-expanded', 'false'); }
+      if (!e.target.closest('.navigation, .menue-knopf')) setzeMenue(false);
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && k.classList.contains('offen')) { setzeMenue(false); mk.focus(); }
+    });
+  }
+
+  // Kopf: über dem Titelbild groß, beim Scrollen klein
+  if (k) {
+    var pruefeScroll = function () { k.classList.toggle('klein', window.scrollY > 40); };
+    window.addEventListener('scroll', pruefeScroll, { passive: true });
+    pruefeScroll();
   }
 
   // Hinweis-Toast
